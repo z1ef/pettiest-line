@@ -9,5 +9,6 @@ const LINE =
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
+// Write the line with no trailing newline: the gate reads the line as-is.
 writeFileSync(join(outDir, "entry.txt"), LINE, { encoding: "utf8" });
 process.stdout.write(LINE + "\n");
